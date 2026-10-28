@@ -209,26 +209,6 @@ const SITE_CONFIG = {
   portfolio: [
     // Traditional Wedding
     {
-      id: "trad-01",
-      title: "Regal Islamic Bridal Grace",
-      category: "traditional",
-      categoryLabel: "Traditional Wedding",
-      image: "assets/images/portfolio/traditional/trad-01.jpg",
-      thumbnail: "assets/images/portfolio/thumbs/trad-01.jpg",
-      description: "Warm golden tones, sculpted bone structure, and exquisite henna detailing harmonized with gold jewelry and saffron veil.",
-      tag: "Northern & Islamic Bridal"
-    },
-    {
-      id: "trad-02",
-      title: "Golden Saffron Elegance",
-      category: "traditional",
-      categoryLabel: "Traditional Wedding",
-      image: "assets/images/portfolio/traditional/trad-02.jpg",
-      thumbnail: "assets/images/portfolio/thumbs/trad-02.jpg",
-      description: "Luminous velvet complexion paired with delicate smokey eyes and high-shine neutral lip.",
-      tag: "Islamic Ceremony"
-    },
-    {
       id: "trad-05",
       title: "Royal Purple Beaded Radiance",
       category: "traditional",
@@ -551,6 +531,26 @@ const SITE_CONFIG = {
       thumbnail: "assets/images/portfolio/thumbs/edit-13.jpg",
       description: "Smoky, silver-toned eyes and sculpted contours for a high-fashion feathered shoot.",
       tag: "Fashion Editorial"
+    },
+    {
+      id: "trad-01",
+      title: "Regal Islamic Bridal Grace",
+      category: "traditional",
+      categoryLabel: "Traditional Wedding",
+      image: "assets/images/portfolio/traditional/trad-01.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/trad-01.jpg",
+      description: "Warm golden tones, sculpted bone structure, and exquisite henna detailing harmonized with gold jewelry and saffron veil.",
+      tag: "Northern & Islamic Bridal"
+    },
+    {
+      id: "trad-02",
+      title: "Golden Saffron Elegance",
+      category: "traditional",
+      categoryLabel: "Traditional Wedding",
+      image: "assets/images/portfolio/traditional/trad-02.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/trad-02.jpg",
+      description: "Luminous velvet complexion paired with delicate smokey eyes and high-shine neutral lip.",
+      tag: "Islamic Ceremony"
     }
   ],
 
