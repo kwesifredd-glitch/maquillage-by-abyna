@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /_archive/
+Disallow: /Gallery/
+
+Sitemap: https://maquillage-by-abyna.vercel.app/sitemap.xml

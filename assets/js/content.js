@@ -8,159 +8,202 @@
 const SITE_CONFIG = {
   brand: {
     name: "Maquillage by Abyna",
-    tagline: "Luxury Bridal & Editorial Makeup Artistry",
-    shortBio: "Specializing in timeless, radiant bridal beauty and bespoke morning-of bridal pampering across Accra and worldwide.",
-    artist: "Abyna",
+    tagline: "Luxury Bridal, Editorial & Branding Makeup Artistry",
+    shortBio: "Luxury that finds you. Over 10 years of experience enhancing natural beauty, connecting with your essence, and bringing sophistication right to your doorstep.",
+    artist: "Abena Egyirwah Arthur",
     location: "Accra, Ghana",
-    serviceArea: "Accra, Kumasi, Takoradi & Destination Weddings Worldwide",
+    serviceArea: "Accra (transport inclusive), Tema, Aburi, Kumasi, Takoradi & Worldwide",
     email: "maquillagebyabyna@gmail.com",
-    phone: "+233 24 000 0000",
-    phoneDisplay: "+233 (0) 24 000 0000",
-    whatsappNumber: "233240000000", // International format without '+' or spaces
+    phone: "+233 24 424 6095",
+    phoneDisplay: "+233 (0) 24 424 6095 / 020 538 5949",
+    whatsappNumber: "233244246095",
     instagramHandle: "@maquillage_by_abyna",
     instagramUrl: "https://instagram.com/maquillage_by_abyna",
     tiktokHandle: "@maquillagebyabyna",
     tiktokUrl: "https://tiktok.com/@maquillagebyabyna",
-    formspreeEndpoint: "https://formspree.io/f/xbjnqweo", // Replace with client's Formspree endpoint or keep for testing
-    workingHours: "Tuesday – Sunday: 7:00 AM – 6:00 PM (Bridal call-times as scheduled)",
+    formspreeEndpoint: "https://formspree.io/f/xbjnqweo",
+    workingHours: "Monday – Sunday: By Appointment (Bridal call-times as scheduled)",
+    scripture: "“Therefore, if anyone is in Christ, he is a new creation; old things have passed away; behold, all things have become new.” Amen. — 2 Corinthians 5:17",
+    paymentInfo: {
+      bank: {
+        bankName: "FIRST ATLANTIC BANK",
+        accountName: "MAQUILLAGE_BY_ABYNA",
+        accountNum: "0738292761010",
+        branch: "AIRPORT"
+      },
+      momo: {
+        network: "MTN Mobile Money",
+        accountName: "Maquillage_by_Abyna \\ Abena Egyirwah Arthur",
+        accountNum: "0244246095"
+      },
+      depositNotice: "70% non-refundable deposit required to secure your date."
+    }
   },
 
   hero: {
     headline: "Welcome — Let's Make Your Bridal Look Unforgettable",
     subline: "Bespoke, skin-first bridal makeup designed to withstand tropical humidity and glow effortlessly from morning prep to the final dance.",
     primaryCta: "Inquire for Your Date",
-    secondaryCta: "Explore Portfolio",
+    secondaryCta: "Explore Packages",
     heroImage: "assets/images/portfolio/white-wedding/white-02.jpg",
   },
 
   brandIntro: {
-    heading: "The Abyna Bridal Experience",
-    subtitle: "TIMELESS BEAUTY · CAMERA-READY RADIANCE · CALM MORNINGS",
+    heading: "Hi, Bridies!",
+    subtitle: "OVER 10 YEARS OF ENHANCING NATURAL BEAUTY",
     paragraphs: [
-      "At Maquillage by Abyna, bridal makeup is an intimate, luxurious ritual rather than a hurried routine. Every look is custom-formulated to honour the natural depth, warmth, and undertones of your skin. Using high-definition, climate-resilient techniques perfected for Ghana's tropical warmth, our signature finish delivers a weightless, radiant glow that looks breathtaking in person and photographs flawlessly in both 4K video and flash photography.",
-      "Beyond the artistry, we pride ourselves on curating a tranquil, serene atmosphere on your wedding morning. From synchronizing with your hairstylist and photographer to ensuring you have a relaxing, champagne-in-hand glam session, we ensure you step into your gown feeling completely calm, confident, and unapologetically beautiful."
+      "Hey, love! I’m Abena Egyirwah Arthur, with over 10 years of experience in enhancing natural beauty. I’m here to bring your makeup vision to life. Whether you’re after a glamorous look, a soft, natural glow, or bold artistry for a special occasion, I’ve got you covered.",
+      "We believe in expressing your unique essence, regardless of the occasion. Whether it’s a wedding, engagement, court signing, brand photo shoot, or personal photo shoot, we curate experiences where every brushstroke reflects your narrative.",
+      "On-location convenience: We bring the sophistication of luxurious beauty services right to your doorstep. Maquillage by Abyna offers carefully customized looks for brides and celebrants of all kinds."
     ],
-    quote: "“True bridal luxury isn’t about changing how you look — it is unveiling your most confident, luminous self on the most cherished day of your life.”",
-    quoteAuthor: "Abyna — Lead Artist & Founder"
+    quote: "“Can’t wait to meet you and create some makeup magic together.”",
+    quoteAuthor: "Abena Egyirwah Arthur — Founder & Lead Artist"
   },
 
   rates: [
     {
-      id: "white-wedding",
-      title: "The Signature White Wedding Bride",
-      subtitle: "For the timeless church ceremony, reception, and radiant aisle moment.",
-      priceGHS: "GHS 4,500",
-      priceUSD: "Approx. $300 USD",
+      id: "blushing-bride",
+      title: "The Blushing Bride",
+      subtitle: "For brides who love a natural yet amplified look.",
+      badge: "One Event",
+      featured: false,
+      priceGHS: "GHC 5,500",
+      features: [
+        "Natural and polished, long-lasting bridal makeup for your big day",
+        "3-hour session (traditional or wedding event, one event)",
+        "Full face makeup with detailed skin prep (waterproof)",
+        "High-end skin care prep & luxury foundation",
+        "Detailed eyeshadow look with highlights & contour",
+        "Mink strip lashes of your choice & flutter lip pie",
+        "Free touch-up kits (pencils, glosses, mini beauty blender)",
+        "30-minute Zoom consultation",
+        "2 professional pictures included",
+        "30-second short process video"
+      ],
+      ctaText: "Book The Blushing Bride"
+    },
+    {
+      id: "mum-and-i",
+      title: "My Mum & I Timeless",
+      subtitle: "For brides who want to elevate their makeup look with mom included.",
+      badge: "Bride + Mom",
+      featured: false,
+      priceGHS: "GHC 6,700",
+      features: [
+        "Full face makeup for the bride with detailed skin prep (waterproof)",
+        "High-end skincare prep, luxury foundation & detailed eyeshadow",
+        "Contour, highlights, custom mink strip lashes & flutter lip pie",
+        "Free bridal touch-up kits (pencils, glosses, mini beauty blender)",
+        "30-minute Zoom consultation, 2 pro pictures & 30-sec process video",
+        "Full makeup & skincare for Bride's Mum with high-end foundation",
+        "Simple eye look curated for Mum with contour & highlights",
+        "Mink lashes (small type) for Mum"
+      ],
+      ctaText: "Book My Mum & I"
+    },
+    {
+      id: "modern-glam",
+      title: "The Modern Glam Bride",
+      subtitle: "For brides looking for a standout, glamorous look with two events on the same day.",
+      badge: "Same-Day 2 Events",
       featured: true,
-      badge: "Most Popular",
+      priceGHS: "GHC 7,800",
       features: [
-        "Complete bespoke bridal glam tailored to your skin & facial symmetry",
-        "Luxury pre-makeup skin preparation (hydration & depuffing eye masks)",
-        "Humidity-resistant, 16-hour camera-ready formulation",
-        "Custom premium faux mink lash styling",
-        "Collarbone & décolletage body radiance glow",
-        "Complimentary bridal morning-of touch-up kit (lipstick, blot papers, sponge)",
-        "On-site dressing assistance & veil placement support",
-        "Touch-up until bridal departure for ceremony"
+        "Two events on the same day (Traditional & White Wedding)",
+        "7 hours coverage (for events that aren't full-day)",
+        "Makeup for bride with detailed waterproof skin prep for first look",
+        "High-end skin care prep & luxury foundation",
+        "Detailed, glamorous eyeshadow, contour, highlights & mink lashes",
+        "Flutter lip-pie & Ombré lips",
+        "Free touch-up kit (pencils, glosses, mini beauty blender)",
+        "30-minute Zoom consultation, 2 pro pictures & 30-sec process video",
+        "Second session included: Overall skin work touch-up, lipstick change, highlights, contour & new mink lashes"
       ],
-      ctaText: "Inquire for This Package"
+      ctaText: "Book Modern Glam"
     },
     {
-      id: "royal-ghanaian",
-      title: "The Royal Ghanaian Bride",
-      subtitle: "Comprehensive 2-event luxury package for Traditional Kente + White Wedding.",
-      priceGHS: "GHS 8,000",
-      priceUSD: "Approx. $550 USD",
+      id: "concierge",
+      title: "The Concierge Package",
+      subtitle: "Most luxurious bridal service for engagement & wedding on different days.",
+      badge: "2 Different Days",
       featured: true,
-      badge: "Full Bridal Experience",
+      priceGHS: "GHC 10,000",
       features: [
-        "Full bridal makeup for Traditional Engagement (Kente/Islamic ceremony)",
-        "Full bridal makeup for White Wedding Church Ceremony & Reception",
-        "Complimentary bridal trial & consultation session (2 hours)",
-        "2x Luxury pre-event collagen skin prep & lip smoothing rituals",
-        "Bespoke color palette harmonized to both your Kente cloth and gown",
-        "Henna & gold accessory coordination (Northern/Islamic brides)",
-        "2x Luxury bridal touch-up essentials kits",
-        "Dedicated lead artist priority on both dates"
+        "Engagement & Wedding on different days (2 complete dates)",
+        "1-hour Zoom consultation",
+        "Full face makeup for bride with detailed skin prep (waterproof)",
+        "High-end skin care prep & luxury foundation",
+        "Detailed eyeshadow look, highlights, contour & mink lashes",
+        "Flutter lippie, ombré, or sultry (choose your choice)",
+        "Free touch-up kits (pencils, glosses, mini beauty blender, blotting paper)",
+        "4 professional pictures",
+        "30-second flawless content process video"
       ],
-      ctaText: "Inquire for This Package"
+      ctaText: "Book The Concierge"
     },
     {
-      id: "intimate-civil",
-      title: "The Civil & Intimate Bride",
-      subtitle: "Effortless elegance for court weddings, signing ceremonies, or elopements.",
-      priceGHS: "GHS 3,500",
-      priceUSD: "Approx. $240 USD",
+      id: "mega-bride",
+      title: "Maquillage Mega Bride",
+      subtitle: "Let’s get you looking stunning: Engagement, Wedding, Mum & Maid of Honour.",
+      badge: "Ultimate Experience",
       featured: false,
-      badge: null,
+      priceGHS: "GHC 15,000",
       features: [
-        "Signature soft-glam bridal makeup",
-        "Express skin hydration & priming ritual",
-        "Light-to-medium long-wearing skin-like finish",
-        "Natural-volume lash application",
-        "Bridal mini touch-up kit",
-        "Location service within central Accra"
+        "Engagement & Wedding on different days",
+        "Mum included for both Traditional and Wedding",
+        "Maid of Honour included for Wedding",
+        "1-hour Zoom consultation & waterproof full face makeup",
+        "High-end skin care prep & luxury foundation",
+        "Mink lashes, choice of lip (flutter lippie, ombré, sultry)",
+        "Free touch-up kits (pencils, glosses, mini beauty blender, blotting paper)",
+        "5 professional pictures & 30-second flawless content video",
+        "Details for Mum (both events): Makeup, skincare, high-end foundation, simple curated eye look, contour, highlights, small mink lashes",
+        "Details for MOH (wedding): Makeup, skincare, high-end foundation, simple eye look, contour, highlights, mink lashes"
       ],
-      ctaText: "Inquire for This Package"
-    },
-    {
-      id: "bridal-party",
-      title: "Bridal Party & Entourage",
-      subtitle: "Per person rate for bridesmaids, maid of honor, and mothers of the couple.",
-      priceGHS: "GHS 1,200",
-      priceUSD: "Per person",
-      featured: false,
-      badge: "Group Booking",
-      features: [
-        "Sophisticated glam complementing the bridal party theme",
-        "Long-wear skin perfecting base & soft contour",
-        "Quality lash application included",
-        "Cohesive team look under lead artist direction",
-        "Discounts available for parties of 5 or more"
-      ],
-      ctaText: "Add to Bridal Package"
-    },
-    {
-      id: "bridal-trial",
-      title: "Bridal Preview & Trial Session",
-      subtitle: "Dedicated in-studio rehearsal to perfect your bridal look prior to the big day.",
-      priceGHS: "GHS 1,800",
-      priceUSD: "In-Studio Session",
-      featured: false,
-      badge: "Recommended",
-      features: [
-        "2.5 hours of dedicated one-on-one consultation & application",
-        "Comprehensive skin type & allergy assessment",
-        "Lip shade matching to floral arrangements & bridal bouquet",
-        "Veil, hair accessory, and jewelry compatibility check",
-        "High-definition test photography under varied lighting",
-        "Detailed face chart documentation for wedding morning"
-      ],
-      ctaText: "Book Trial Session"
+      ctaText: "Book Mega Bride"
     }
   ],
 
-  addOns: [
+  trials: [
     {
-      title: "Reception Glam Look Change",
-      price: "GHS 1,500",
-      description: "On-site artist stay to transition your look from romantic ceremony soft glam to dramatic, sultry reception glam with bold lips and heightened radiance."
+      type: "Studio Session",
+      priceGHS: "GHC 1,500",
+      description: "Dedicated preview at our studio. Perfect opportunity to explore skin type, preferred techniques, and desired finish (radiant or princess matte). Can also be used for pre-wedding photo shoots."
     },
     {
-      title: "Extended Touch-Up Hours",
-      price: "GHS 500 / hr",
-      description: "Artist standby coverage during couple photoshoots, church services, and pre-reception cocktail hour to guarantee shine-free, pristine perfection."
-    },
-    {
-      title: "Luxury Skin Prep Upgrade",
-      price: "GHS 400",
-      description: "Cryo-globe lymphatic facial massage, 24k gold hydrogel sheet mask, and intensive hyaluronic lip plumping therapy before makeup application."
-    },
-    {
-      title: "Nationwide & Destination Travel",
-      price: "Custom Quote",
-      description: "Available for Kumasi, Takoradi, Sunyani, Aburi, Tamale, and destinations across West Africa and internationally. Includes travel, flight/fuel, and accommodation."
+      type: "Home Service / On-Location",
+      priceGHS: "GHC 3,500",
+      description: "Full in-person bridal preview and consultation delivered right to your location or doorstep. Perfect for synchronizing with pre-wedding video and photography sessions."
     }
+  ],
+
+  aLaCarte: [
+    { name: "Sunday Thanksgiving", priceGHS: "GHC 3,500" },
+    { name: "Shoots (Brand / Editorial / Personal)", priceGHS: "GHC 3,000" },
+    { name: "Baby Christening", priceGHS: "GHC 3,000" },
+    { name: "Party Celebrant", priceGHS: "GHC 3,000" },
+    { name: "Graduation or Prom", priceGHS: "GHC 3,000" },
+    { name: "Home Service", priceGHS: "GHC 2,500" },
+    { name: "Studio Services", priceGHS: "GHC 2,000" },
+    { name: "Mother of the Bride", priceGHS: "GHC 1,000" },
+    { name: "Extra Looks / Touch-Up Change", priceGHS: "GHC 1,000" },
+    { name: "Bridesmaids", priceGHS: "GHC 700" }
+  ],
+
+  transportation: {
+    accra: "All prices are inclusive of transportation within Accra (NO transportation fee for Accra).",
+    outskirts: "Tema, Aburi, Amasaman & Kasoa attracts an extra GHC 300.",
+    travel: "Events outside of Accra attract extra fees. Flights & hotel must be booked if there is a sleepover before the event. Flights apply for Kumasi, Takoradi & North."
+  },
+
+  howToBook: [
+    "Confirm availability of your desired date",
+    "Choose your preferred package",
+    "70% deposit must be made (non-refundable)",
+    "Invoice will be sent out",
+    "Receipts & contract sent out",
+    "Agree on trial date and wedding morning details",
+    "Your day is secured, and trust the team to make memories with you"
   ],
 
   portfolio: [
@@ -171,7 +214,7 @@ const SITE_CONFIG = {
       category: "traditional",
       categoryLabel: "Traditional Wedding",
       image: "assets/images/portfolio/traditional/trad-01.jpg",
-      thumbnail: "assets/images/portfolio/traditional/trad-01.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/trad-01.jpg",
       description: "Warm golden tones, sculpted bone structure, and exquisite henna detailing harmonized with gold jewelry and saffron veil.",
       tag: "Northern & Islamic Bridal"
     },
@@ -181,29 +224,9 @@ const SITE_CONFIG = {
       category: "traditional",
       categoryLabel: "Traditional Wedding",
       image: "assets/images/portfolio/traditional/trad-02.jpg",
-      thumbnail: "assets/images/portfolio/traditional/trad-02.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/trad-02.jpg",
       description: "Luminous velvet complexion paired with delicate smokey eyes and high-shine neutral lip.",
       tag: "Islamic Ceremony"
-    },
-    {
-      id: "trad-03",
-      title: "Royal Henna & Gold Portrait",
-      category: "traditional",
-      categoryLabel: "Traditional Wedding",
-      image: "assets/images/portfolio/traditional/trad-03.jpg",
-      thumbnail: "assets/images/portfolio/traditional/trad-03.jpg",
-      description: "Intricate bridal henna, warm bronze eyes, and immaculate skin work for the traditional wedding celebration.",
-      tag: "Bridal Henna Look"
-    },
-    {
-      id: "trad-04",
-      title: "Pure Tradition & Grace",
-      category: "traditional",
-      categoryLabel: "Traditional Wedding",
-      image: "assets/images/portfolio/traditional/trad-04.jpg",
-      thumbnail: "assets/images/portfolio/traditional/trad-04.jpg",
-      description: "Traditional ceremony bridal look highlighting natural facial warmth and seamless contouring.",
-      tag: "Ceremony Look"
     },
     {
       id: "trad-05",
@@ -211,7 +234,7 @@ const SITE_CONFIG = {
       category: "traditional",
       categoryLabel: "Traditional Wedding",
       image: "assets/images/portfolio/traditional/trad-05.jpg",
-      thumbnail: "assets/images/portfolio/traditional/trad-05.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/trad-05.jpg",
       description: "A beaming Ghanaian bride adorned in custom purple hand-beaded engagement lace, paired with vibrant orchid lids and glossy caramel lips.",
       tag: "Ghanaian Engagement"
     },
@@ -221,7 +244,7 @@ const SITE_CONFIG = {
       category: "traditional",
       categoryLabel: "Traditional Wedding",
       image: "assets/images/portfolio/traditional/trad-06.jpg",
-      thumbnail: "assets/images/portfolio/traditional/trad-06.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/trad-06.jpg",
       description: "Gilded throne elegance featuring a rich plum lip, sculpted eyebrows, and refined evening bridal glam.",
       tag: "Reception Glam"
     },
@@ -231,7 +254,7 @@ const SITE_CONFIG = {
       category: "traditional",
       categoryLabel: "Traditional Wedding",
       image: "assets/images/portfolio/traditional/trad-07.jpg",
-      thumbnail: "assets/images/portfolio/traditional/trad-07.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/trad-07.jpg",
       description: "Bespoke bridal styling tailored to vibrant hand-woven Ghanaian Kente tones.",
       tag: "Kente Glam"
     },
@@ -241,7 +264,7 @@ const SITE_CONFIG = {
       category: "traditional",
       categoryLabel: "Traditional Wedding",
       image: "assets/images/portfolio/traditional/trad-08.jpg",
-      thumbnail: "assets/images/portfolio/traditional/trad-08.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/trad-08.jpg",
       description: "Flawless skin-first makeup designed for extended day-to-night traditional festivities.",
       tag: "Engagement"
     },
@@ -251,9 +274,29 @@ const SITE_CONFIG = {
       category: "traditional",
       categoryLabel: "Traditional Wedding",
       image: "assets/images/portfolio/traditional/trad-09.jpg",
-      thumbnail: "assets/images/portfolio/traditional/trad-09.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/trad-09.jpg",
       description: "Traditional celebration glam accented with gold accessories and precision eye artistry.",
       tag: "Akan Tradition"
+    },
+    {
+      id: "white-11",
+      title: "Golden Starburst Radiance",
+      category: "traditional",
+      categoryLabel: "Traditional Wedding",
+      image: "assets/images/portfolio/white-wedding/white-11.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/white-11.jpg",
+      description: "Sun-kissed glow with sculpted cheekbones, finished with statement gold earrings and rich beaded detailing.",
+      tag: "Traditional Glam"
+    },
+    {
+      id: "trad-12",
+      title: "Gilded Kente Glamour",
+      category: "traditional",
+      categoryLabel: "Traditional Wedding",
+      image: "assets/images/portfolio/traditional/trad-12.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/trad-12.jpg",
+      description: "Molten gold eyes and a soft matte lip that complement vibrant, sequinned traditional attire.",
+      tag: "Gold Eye Artistry"
     },
 
     // White Wedding
@@ -263,7 +306,7 @@ const SITE_CONFIG = {
       category: "white-wedding",
       categoryLabel: "White Wedding",
       image: "assets/images/portfolio/white-wedding/white-01.jpg",
-      thumbnail: "assets/images/portfolio/white-wedding/white-01.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/white-01.jpg",
       description: "Luminous dewy skin, champagne shimmer lids, fluttery lashes, and a sculpted ombré chocolate lip paired with pearl earrings.",
       tag: "Aisle Perfection"
     },
@@ -273,7 +316,7 @@ const SITE_CONFIG = {
       category: "white-wedding",
       categoryLabel: "White Wedding",
       image: "assets/images/portfolio/white-wedding/white-02.jpg",
-      thumbnail: "assets/images/portfolio/white-wedding/white-02.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/white-02.jpg",
       description: "Joyful bride in hand-beaded lace gown, showcasing glass skin, champagne shimmer, and a radiant smile.",
       tag: "Bridal Gown"
     },
@@ -283,7 +326,7 @@ const SITE_CONFIG = {
       category: "white-wedding",
       categoryLabel: "White Wedding",
       image: "assets/images/portfolio/white-wedding/white-03.jpg",
-      thumbnail: "assets/images/portfolio/white-wedding/white-03.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/white-03.jpg",
       description: "Editorial bridal portrait emphasizing soft blush tones, clean liner, and healthy lit-from-within glow.",
       tag: "Veil Portrait"
     },
@@ -293,7 +336,7 @@ const SITE_CONFIG = {
       category: "white-wedding",
       categoryLabel: "White Wedding",
       image: "assets/images/portfolio/white-wedding/white-04.jpg",
-      thumbnail: "assets/images/portfolio/white-wedding/white-04.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/white-04.jpg",
       description: "Flawless matte-velvet complexion with fluttery wispy lashes and glossy nude lips.",
       tag: "Church Ceremony"
     },
@@ -303,29 +346,9 @@ const SITE_CONFIG = {
       category: "white-wedding",
       categoryLabel: "White Wedding",
       image: "assets/images/portfolio/white-wedding/white-05.jpg",
-      thumbnail: "assets/images/portfolio/white-wedding/white-05.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/white-05.jpg",
       description: "Getting ready in luxury: bridal pampering session revealing a smooth, hydrated complexion and relaxed bride.",
       tag: "Morning Prep"
-    },
-    {
-      id: "white-06",
-      title: "Bridal Suite Glow",
-      category: "white-wedding",
-      categoryLabel: "White Wedding",
-      image: "assets/images/portfolio/white-wedding/white-06.jpg",
-      thumbnail: "assets/images/portfolio/white-wedding/white-06.jpg",
-      description: "Radiant bride basking in morning window light immediately after glam completion.",
-      tag: "Suite Glam"
-    },
-    {
-      id: "white-07",
-      title: "High-Definition Bridal Radiance",
-      category: "white-wedding",
-      categoryLabel: "White Wedding",
-      image: "assets/images/portfolio/white-wedding/white-07.jpg",
-      thumbnail: "assets/images/portfolio/white-wedding/white-07.jpg",
-      description: "Close-up portrait demonstrating zero flashback, seamless neck-to-face color matching, and dimensional contour.",
-      tag: "Close-up"
     },
     {
       id: "white-08",
@@ -333,9 +356,89 @@ const SITE_CONFIG = {
       category: "white-wedding",
       categoryLabel: "White Wedding",
       image: "assets/images/portfolio/white-wedding/white-08.jpg",
-      thumbnail: "assets/images/portfolio/white-wedding/white-08.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/white-08.jpg",
       description: "Clean, ultra-natural skin texture, tightlined winged eyes, and luminous peach-rose gloss against white hydrangeas.",
       tag: "Natural Glam"
+    },
+    {
+      id: "trad-10",
+      title: "Pearls & Veil Elegance",
+      category: "white-wedding",
+      categoryLabel: "White Wedding",
+      image: "assets/images/portfolio/traditional/trad-10.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/trad-10.jpg",
+      description: "Classic bridal finesse — luminous skin, defined lashes and a soft lip framed by a sweeping veil and pearls.",
+      tag: "Veil Moment"
+    },
+    {
+      id: "bride-ring-flowers",
+      title: "Ring & Roses",
+      category: "white-wedding",
+      categoryLabel: "White Wedding",
+      image: "assets/images/portfolio/white-wedding/bride-ring-flowers.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/bride-ring-flowers.jpg",
+      description: "A joyful, camera-ready bridal glow captured in a candid moment with her bouquet.",
+      tag: "Bridal Portrait"
+    },
+    {
+      id: "bridal-glam-gold-eyes",
+      title: "Gilded Bridal Glam",
+      category: "white-wedding",
+      categoryLabel: "White Wedding",
+      image: "assets/images/portfolio/white-wedding/bridal-glam-gold-eyes.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/bridal-glam-gold-eyes.jpg",
+      description: "Warm metallic lids and flawless complexion paired with a statement diamond necklace.",
+      tag: "Bridal Glam"
+    },
+    {
+      id: "modern-glam-offshoulder",
+      title: "Modern Off-Shoulder Bride",
+      category: "white-wedding",
+      categoryLabel: "White Wedding",
+      image: "assets/images/portfolio/white-wedding/modern-glam-offshoulder.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/modern-glam-offshoulder.jpg",
+      description: "Sleek, editorial-inspired bridal beauty designed to glow from ceremony to reception.",
+      tag: "Modern Bride"
+    },
+    {
+      id: "bride-robe-morning",
+      title: "Wedding Morning Calm",
+      category: "white-wedding",
+      categoryLabel: "White Wedding",
+      image: "assets/images/portfolio/white-wedding/bride-robe-morning.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/bride-robe-morning.jpg",
+      description: "A fresh, radiant base applied in the calm of the bridal suite before the big moment.",
+      tag: "Wedding Morning"
+    },
+    {
+      id: "white-12",
+      title: "Joyful Robe Reveal",
+      category: "white-wedding",
+      categoryLabel: "White Wedding",
+      image: "assets/images/portfolio/white-wedding/white-12.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/white-12.jpg",
+      description: "Soft, glowing skin and a natural lip for a bride who wanted to look like herself — only more radiant.",
+      tag: "Getting Ready"
+    },
+    {
+      id: "white-09",
+      title: "Sculpted Satin Glow",
+      category: "white-wedding",
+      categoryLabel: "White Wedding",
+      image: "assets/images/portfolio/white-wedding/white-09.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/white-09.jpg",
+      description: "Defined brows, lifted lashes and a satin finish that holds beautifully under camera flash.",
+      tag: "Flash-Proof Finish"
+    },
+    {
+      id: "trad-11",
+      title: "Skin-First Natural Bride",
+      category: "white-wedding",
+      categoryLabel: "White Wedding",
+      image: "assets/images/portfolio/traditional/trad-11.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/trad-11.jpg",
+      description: "Light coverage, hydrated skin and barely-there colour — proof that less can be truly luxurious.",
+      tag: "Natural Glow"
     },
 
     // Fashion & Editorial
@@ -345,19 +448,9 @@ const SITE_CONFIG = {
       category: "editorial",
       categoryLabel: "Fashion & Editorial",
       image: "assets/images/portfolio/editorial/edit-01.jpg",
-      thumbnail: "assets/images/portfolio/editorial/edit-01.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/edit-01.jpg",
       description: "High-fashion editorial beauty shoot with rich bronze shoulder highlights, deep berry gloss, and sultry smokey eyes.",
       tag: "Editorial Beauty"
-    },
-    {
-      id: "edit-02",
-      title: "Chocolate Velvet Couture",
-      category: "editorial",
-      categoryLabel: "Fashion & Editorial",
-      image: "assets/images/portfolio/editorial/edit-02.jpg",
-      thumbnail: "assets/images/portfolio/editorial/edit-02.jpg",
-      description: "Sculpted cheekbones, high-shine lip lacquer, and seamless studio lighting.",
-      tag: "Studio Campaign"
     },
     {
       id: "edit-03",
@@ -365,19 +458,9 @@ const SITE_CONFIG = {
       category: "editorial",
       categoryLabel: "Fashion & Editorial",
       image: "assets/images/portfolio/editorial/edit-03.jpg",
-      thumbnail: "assets/images/portfolio/editorial/edit-03.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/edit-03.jpg",
       description: "Champagne gold inner corner pop with sleek winged eyeliner and dusty rose lips.",
       tag: "Evening Glam"
-    },
-    {
-      id: "edit-04",
-      title: "Polished Minimalist Beauty",
-      category: "editorial",
-      categoryLabel: "Fashion & Editorial",
-      image: "assets/images/portfolio/editorial/edit-04.jpg",
-      thumbnail: "assets/images/portfolio/editorial/edit-04.jpg",
-      description: "Clean brow architecture, hydrated skin, and bold lash separation.",
-      tag: "Clean Beauty"
     },
     {
       id: "edit-05",
@@ -385,7 +468,7 @@ const SITE_CONFIG = {
       category: "editorial",
       categoryLabel: "Fashion & Editorial",
       image: "assets/images/portfolio/editorial/edit-05.jpg",
-      thumbnail: "assets/images/portfolio/editorial/edit-05.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/edit-05.jpg",
       description: "Chic evening makeup created for gala and milestone celebrations.",
       tag: "Red Carpet"
     },
@@ -395,9 +478,79 @@ const SITE_CONFIG = {
       category: "editorial",
       categoryLabel: "Fashion & Editorial",
       image: "assets/images/portfolio/editorial/edit-06.jpg",
-      thumbnail: "assets/images/portfolio/editorial/edit-06.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/edit-06.jpg",
       description: "Demonstration of skin undertone mastering with zero gray cast or ashy foundation finish.",
       tag: "Undertone Mastery"
+    },
+    {
+      id: "edit-08",
+      title: "Blush Sequin Soirée",
+      category: "editorial",
+      categoryLabel: "Fashion & Editorial",
+      image: "assets/images/portfolio/editorial/edit-08.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/edit-08.jpg",
+      description: "Rosy, radiant glam to match a shimmering blush dress and an all-night celebration.",
+      tag: "Evening Glam"
+    },
+    {
+      id: "edit-09",
+      title: "Monochrome Muse",
+      category: "editorial",
+      categoryLabel: "Fashion & Editorial",
+      image: "assets/images/portfolio/editorial/edit-09.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/edit-09.jpg",
+      description: "Clean, sculpted skin and polished neutrals designed for striking studio portraits.",
+      tag: "Studio Portrait"
+    },
+    {
+      id: "edit-10",
+      title: "Golden Hour Glam",
+      category: "editorial",
+      categoryLabel: "Fashion & Editorial",
+      image: "assets/images/portfolio/editorial/edit-10.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/edit-10.jpg",
+      description: "Warm bronzed eyes and a glossy nude lip that catch the light from every angle.",
+      tag: "Golden Hour"
+    },
+    {
+      id: "edit-11",
+      title: "Florals & Flush",
+      category: "editorial",
+      categoryLabel: "Fashion & Editorial",
+      image: "assets/images/portfolio/editorial/edit-11.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/edit-11.jpg",
+      description: "A fresh, flushed look with soft definition — perfect for daytime celebrations.",
+      tag: "Day Glam"
+    },
+    {
+      id: "edit-12",
+      title: "Sunshine Statement",
+      category: "editorial",
+      categoryLabel: "Fashion & Editorial",
+      image: "assets/images/portfolio/editorial/edit-12.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/edit-12.jpg",
+      description: "Bright, glowing skin and graphic lashes paired with bold floral statement earrings.",
+      tag: "Statement Beauty"
+    },
+    {
+      id: "white-10",
+      title: "Power Suit Polish",
+      category: "editorial",
+      categoryLabel: "Fashion & Editorial",
+      image: "assets/images/portfolio/white-wedding/white-10.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/white-10.jpg",
+      description: "Sharp, confident glam created for a sleek tailored look and brand photography.",
+      tag: "Branding Shoot"
+    },
+    {
+      id: "edit-13",
+      title: "Feathered Silver Editorial",
+      category: "editorial",
+      categoryLabel: "Fashion & Editorial",
+      image: "assets/images/portfolio/editorial/edit-13.jpg",
+      thumbnail: "assets/images/portfolio/thumbs/edit-13.jpg",
+      description: "Smoky, silver-toned eyes and sculpted contours for a high-fashion feathered shoot.",
+      tag: "Fashion Editorial"
     }
   ],
 
@@ -422,6 +575,20 @@ const SITE_CONFIG = {
       caption: "Client brief: 'I want skinlike makeup for my big day.' Delivered: light, hydrating, radiant glow.",
       videoSrc: "assets/videos/reel-05.mp4",
       poster: "assets/images/portfolio/white-wedding/white-06.jpg"
+    },
+    {
+      id: "vid-04",
+      title: "Before & After — The Full Transformation",
+      caption: "Bare skin to sculpted, radiant glam — watch every step of the reveal come together.",
+      videoSrc: "assets/videos/reel-04.mp4",
+      poster: "assets/images/posters/reel-04.jpg"
+    },
+    {
+      id: "vid-05",
+      title: "Dede — Rare Beauty Glow",
+      caption: "Flushed cheeks, soft definition and a natural-hair moment that lets her joy shine through.",
+      videoSrc: "assets/videos/reel-03.mp4",
+      poster: "assets/images/posters/reel-03.jpg"
     }
   ],
 

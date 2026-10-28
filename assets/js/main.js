@@ -10,6 +10,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initContactForms();
   initQuestionnaire();
   initFloatingWhatsApp();
+  initSwipeRows();
+  initQuoteCalculator();
+  initScrollReveal();
 });
 
 /* --------------------------------------------------------------------------
@@ -29,6 +32,13 @@ function initHeader() {
 
   window.addEventListener("scroll", handleScroll, { passive: true });
   handleScroll();
+
+  // Banner video: hold on its cover frame for visitors who prefer less motion
+  const heroVideo = document.querySelector("video.hero-bg-image");
+  if (heroVideo && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    heroVideo.removeAttribute("autoplay");
+    heroVideo.pause();
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -136,6 +146,8 @@ function renderGallery(category) {
     </article>
   `).join("");
 
+  if (typeof observeReveal === "function") observeReveal(galleryContainer);
+
   // Attach click listener to newly rendered cards
   galleryContainer.querySelectorAll(".gallery-card").forEach(card => {
     card.addEventListener("click", () => {
@@ -173,7 +185,7 @@ function setupLightbox() {
       </button>
       <div class="lightbox-content-wrap">
         <div class="lightbox-image-container">
-          <img class="lightbox-img" src="" alt="Bridal makeup work">
+          <img class="lightbox-img" alt="Bridal makeup work">
         </div>
         <div class="lightbox-caption-bar">
           <h3 class="lightbox-title"></h3>
@@ -286,6 +298,208 @@ function initStaticLightbox() {
 }
 
 /* --------------------------------------------------------------------------
+   3b. Swipe Rows (videos & packages) — position dots on phones,
+       and only one video playing at a time
+   -------------------------------------------------------------------------- */
+function initSwipeRows() {
+  document.querySelectorAll(".swipe-row").forEach(grid => {
+    const cards = Array.from(grid.children);
+    const videos = cards.map(card => card.querySelector("video"));
+    if (!cards.length) return;
+
+    // Pause the other reels when one starts (or when swiped away from)
+    videos.forEach(video => {
+      video?.addEventListener("play", () => {
+        videos.forEach(other => { if (other && other !== video) other.pause(); });
+      });
+    });
+
+    const dots = document.createElement("div");
+    dots.className = "swipe-dots";
+    dots.innerHTML = cards.map((_, i) =>
+      `<button class="swipe-dot${i === 0 ? " active" : ""}" aria-label="Show item ${i + 1} of ${cards.length}"></button>`
+    ).join("");
+    grid.after(dots);
+
+    const dotBtns = dots.querySelectorAll(".swipe-dot");
+    dotBtns.forEach((dot, i) => {
+      dot.addEventListener("click", () => {
+        grid.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: "smooth" });
+      });
+    });
+
+    let current = 0;
+    grid.addEventListener("scroll", () => {
+      const step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 1;
+      const atEnd = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 4;
+      const idx = atEnd ? cards.length - 1 : Math.round(grid.scrollLeft / step);
+      if (idx === current) return;
+      videos[current]?.pause();
+      current = idx;
+      dotBtns.forEach((d, i) => d.classList.toggle("active", i === idx));
+    }, { passive: true });
+  });
+}
+
+/* --------------------------------------------------------------------------
+   3c. Quote Calculator (Rates page) — live total, deposit & WhatsApp quote
+   -------------------------------------------------------------------------- */
+function initQuoteCalculator() {
+  const calc = document.getElementById("quoteCalc");
+  if (!calc) return;
+
+  const pkgSelect = calc.querySelector("#qPackage");
+  const steppers = Array.from(calc.querySelectorAll(".quote-stepper"));
+  const chipGroups = Array.from(calc.querySelectorAll(".quote-chips"));
+  const totalEl = calc.querySelector("#qTotal");
+  const depositEl = calc.querySelector("#qDeposit");
+  const balanceEl = calc.querySelector("#qBalance");
+  const noteEl = calc.querySelector("#qNote");
+  const waBtn = calc.querySelector("#qWhatsApp");
+  const defaultNote = noteEl.textContent;
+  const fmt = n => n.toLocaleString("en-GB");
+
+  // Mother of the bride is a single add-on; the others can go higher
+  steppers.forEach(stepper => {
+    const out = stepper.querySelector("output");
+    const [minus, plus] = stepper.querySelectorAll("button");
+    const max = stepper.dataset.name === "Mother of the Bride" ? 1 : 20;
+    const set = value => {
+      out.value = out.textContent = Math.max(0, Math.min(max, value));
+      minus.disabled = Number(out.value) === 0;
+      plus.disabled = Number(out.value) === max;
+      update();
+    };
+    minus.addEventListener("click", () => set(Number(out.value) - 1));
+    plus.addEventListener("click", () => set(Number(out.value) + 1));
+    minus.disabled = true;
+  });
+
+  chipGroups.forEach(group => {
+    group.querySelectorAll(".quote-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        group.querySelectorAll(".quote-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        update();
+      });
+    });
+  });
+
+  pkgSelect.addEventListener("change", update);
+
+  function update() {
+    const lines = [];
+    let total = Number(pkgSelect.value);
+    const pkgName = pkgSelect.selectedOptions[0].dataset.name;
+    if (pkgName) lines.push(`• ${pkgName}: GHC ${fmt(total)}`);
+
+    steppers.forEach(stepper => {
+      const qty = Number(stepper.querySelector("output").value);
+      if (!qty) return;
+      const cost = qty * Number(stepper.dataset.price);
+      total += cost;
+      lines.push(`• ${stepper.dataset.name}${qty > 1 ? ` × ${qty}` : ""}: GHC ${fmt(cost)}`);
+    });
+
+    let travelTbc = false;
+    chipGroups.forEach(group => {
+      const chip = group.querySelector(".quote-chip.active");
+      const price = Number(chip.dataset.price);
+      total += price;
+      if (chip.dataset.quote) travelTbc = true;
+      if (group.dataset.group === "trial" && chip.dataset.name) {
+        lines.push(`• ${chip.dataset.name}: GHC ${fmt(price)}`);
+      }
+      if (group.dataset.group === "travel") {
+        lines.push(`• Location: ${chip.dataset.name}${price ? ` (+GHC ${fmt(price)})` : ""}`);
+      }
+    });
+
+    const deposit = Math.round(total * 0.7);
+    if (totalEl.textContent !== fmt(total)) {
+      const totalWrap = totalEl.parentElement;
+      totalWrap.classList.remove("bump");
+      void totalWrap.offsetWidth; // restart the animation
+      totalWrap.classList.add("bump");
+    }
+    totalEl.textContent = fmt(total);
+    depositEl.textContent = fmt(deposit);
+    balanceEl.textContent = fmt(total - deposit);
+    noteEl.textContent = travelTbc
+      ? "Travel outside Accra is quoted separately — flights or hotel may apply."
+      : defaultNote;
+
+    let msg = "Hi Abena! I'd like to book with Maquillage by Abyna. Here's my quote from the website:\n\n";
+    msg += lines.join("\n");
+    msg += `\n\nEstimated total: GHC ${fmt(total)} (70% deposit: GHC ${fmt(deposit)})`;
+    if (travelTbc) msg += "\nTravel outside Accra to be confirmed.";
+    msg += "\n\nIs my date available?";
+    const phone = SITE_CONFIG?.brand?.whatsappNumber || "233244246095";
+    waBtn.href = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+  }
+
+  update();
+}
+
+/* --------------------------------------------------------------------------
+   3d. Scroll Reveal — content eases in as it scrolls into view
+   -------------------------------------------------------------------------- */
+const REVEAL_SELECTOR = [
+  ".section-header", ".brand-intro-image-wrap", ".brand-intro-text",
+  ".gallery-card", ".video-card", ".rate-card", ".alacarte-item",
+  ".faq-item", ".pullquote-wrap", ".quote-calc-options", ".quote-calc-summary",
+  ".contact-card", ".payment-card", ".contact-whatsapp-box"
+].join(",");
+
+let revealObserver = null;
+
+function initScrollReveal() {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion || !("IntersectionObserver" in window)) return;
+
+  revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      revealObserver.unobserve(el);
+      el.classList.add("is-visible");
+      // Hand the element back to its normal styles once it has settled
+      setTimeout(() => {
+        el.classList.remove("reveal", "is-visible");
+        el.style.transitionDelay = "";
+      }, 1200);
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+
+  observeReveal(document);
+}
+
+// Also called after the gallery re-renders, so new cards ease in too
+function observeReveal(root) {
+  if (!revealObserver) return;
+  root.querySelectorAll(REVEAL_SELECTOR).forEach(el => {
+    if (el.dataset.revealed) return;
+    el.dataset.revealed = "1";
+    // Skip things already on screen at load so the first view never flickers
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.9 && root === document) return;
+    const siblings = Array.from(el.parentElement.children).filter(c => c.matches(REVEAL_SELECTOR));
+    el.style.transitionDelay = `${Math.min(siblings.indexOf(el), 3) * 90}ms`;
+    el.classList.add("reveal");
+    if (root === document) {
+      revealObserver.observe(el);
+      return;
+    }
+    // Re-rendered content (gallery filters) fades in straight away
+    void el.offsetWidth; // commit the hidden state so the fade runs
+    el.classList.add("is-visible");
+    setTimeout(() => {
+      el.classList.remove("reveal", "is-visible");
+      el.style.transitionDelay = "";
+    }, 1200);
+  });
+}
+
+/* --------------------------------------------------------------------------
    4. FAQ Accordion
    -------------------------------------------------------------------------- */
 function initFaqAccordion() {
@@ -376,8 +590,8 @@ function handleContactSubmit(e) {
     }
   })
   .catch(() => {
-    // Graceful fallback: Offer one-click WhatsApp dispatch with the entered data
-    showFormAlert(statusAlert, "success", `Thank you, ${name}! We've saved your inquiry. For immediate confirmation, click below to message Abyna directly on WhatsApp.`);
+    // Graceful fallback: the email didn't go through, so hand the details to WhatsApp instead
+    showFormAlert(statusAlert, "error", `Sorry ${name}, we couldn't send your inquiry by email. We're opening WhatsApp with your details so you can message Abyna directly.`);
     setTimeout(() => {
       generateAndOpenWhatsApp({ name, email, phone, date, service, message });
     }, 1200);
@@ -393,7 +607,7 @@ function handleContactSubmit(e) {
 function showFormAlert(container, type, text) {
   if (!container) return;
   container.className = `form-alert ${type}`;
-  container.innerHTML = text;
+  container.textContent = text;
   container.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
@@ -410,7 +624,7 @@ function generateAndOpenWhatsApp(details = {}) {
   if (notes) msg += `\n• Additional Notes: ${notes}`;
   msg += `\n\nLooking forward to speaking with you!`;
 
-  const phone = SITE_CONFIG?.brand?.whatsappNumber || "233240000000";
+  const phone = SITE_CONFIG?.brand?.whatsappNumber || "233244246095";
   const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
   window.open(url, "_blank");
 }
@@ -426,7 +640,7 @@ function initQuestionnaire() {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const alertBox = document.getElementById("questionnaireAlert");
-    showFormAlert(alertBox, "success", "Your bridal details have been submitted! You can now send this summary directly to Abyna via WhatsApp below.");
+    showFormAlert(alertBox, "success", "Your bridal details have been submitted! You can now send this summary directly to Abena via WhatsApp below.");
     sendQuestionnaireViaWhatsApp(form);
   });
 
@@ -460,7 +674,7 @@ function sendQuestionnaireViaWhatsApp(form) {
   if (notes) msg += `📝 *Notes/Vision:* ${notes}\n`;
   msg += `\nSubmitted from website bridal questionnaire.`;
 
-  const phone = SITE_CONFIG?.brand?.whatsappNumber || "233240000000";
+  const phone = SITE_CONFIG?.brand?.whatsappNumber || "233244246095";
   const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
   window.open(url, "_blank");
 }
@@ -471,8 +685,8 @@ function sendQuestionnaireViaWhatsApp(form) {
 function initFloatingWhatsApp() {
   if (document.querySelector(".floating-whatsapp")) return;
 
-  const phone = SITE_CONFIG?.brand?.whatsappNumber || "233240000000";
-  const defaultMsg = encodeURIComponent("Hi Abyna, I'd like to enquire about bridal makeup for my wedding.");
+  const phone = SITE_CONFIG?.brand?.whatsappNumber || "233244246095";
+  const defaultMsg = encodeURIComponent("Hi Abena, I'd like to enquire about bridal makeup for my wedding.");
 
   const floatBtn = document.createElement("a");
   floatBtn.className = "floating-whatsapp";

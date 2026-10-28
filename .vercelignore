@@ -1,0 +1,7 @@
+# Keep source/working files off the public website
+Gallery/
+_archive/
+README.md
+package.json
+.claude/
+*.DS_Store

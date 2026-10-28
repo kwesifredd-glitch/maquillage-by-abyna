@@ -18,15 +18,14 @@ Designed with an editorial, photography-first aesthetic inspired by high-end bri
    - Interactive Lightbox with fullscreen high-res zoom, keyboard navigation (`Left`, `Right`, `Escape`), touch swipe support, and image counters.
    - Real bridal transformation video reels (`reel-01.mp4` through `reel-05.mp4`) with smooth video controls.
 
-3. **Complete 7-Page Live Sitemap**:
+3. **Complete 6-Page Live Sitemap**:
    - `index.html` — Hero, 2-paragraph brand statement, top works gallery, pull-quotes, video reels, and footer.
    - `about.html` — Abyna's bio, 3 signature beauty pillars, morning-of calm timeline, and founder portrait.
    - `rates.html` — Transparent bridal packages (Ghanaian Cedi & USD equivalents), bridal party tiers, and luxury add-ons.
    - `portfolio.html` — Dynamic category filter tabs, full masonry grid, and transformation reels.
-   - `training.html` — Professional 3-Day Bridal Artistry Masterclass and 1-Day "Master Your Own Face" private workshop.
    - `faqs.html` — Booking deposit policies (50% retainer), travel terms, skin prep tips, and cancellation policies.
    - `contact.html` — Validated date inquiry form, phone, email, and instant WhatsApp click-to-chat.
-   *(Note: The bridal questionnaire is kept aside in `_archive/questionnaire.html` for future use).*
+   *(Note: Masterclass/training page and bridal questionnaire are kept aside in `_archive/training.html` and `_archive/questionnaire.html` for future use).*
 
 4. **Universal WhatsApp Integration**:
    - Floating WhatsApp button persistent across every page with animated pulse and hover tooltip.
@@ -47,11 +46,11 @@ Maquillage by Abyna/
 ├── about.html               # About Abyna & philosophy
 ├── rates.html               # Rates, packages & add-ons
 ├── portfolio.html           # Portfolio with category filter tabs & lightbox
-├── training.html            # Masterclasses & workshops
 ├── faqs.html                # Booking & travel policies, FAQs
 ├── contact.html             # Contact & date availability inquiry
 ├── _archive/
-│   └── questionnaire.html   # Bridal consultation questionnaire (kept aside)
+│   ├── questionnaire.html   # Bridal consultation questionnaire (kept aside)
+│   └── training.html        # Masterclasses & workshops (kept aside)
 ├── README.md                # Project documentation & client guide
 └── assets/
     ├── css/
