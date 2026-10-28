@@ -3,4 +3,4 @@ Allow: /
 Disallow: /_archive/
 Disallow: /Gallery/
 
-Sitemap: https://maquillage-by-abyna.vercel.app/sitemap.xml
+Sitemap: https://maquillagebyabyna.com/sitemap.xml
