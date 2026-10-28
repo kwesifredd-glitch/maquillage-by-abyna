@@ -560,21 +560,21 @@ const SITE_CONFIG = {
       title: "Jessica — Intentional Bridal Details",
       caption: "From reference pictures to tiny details — intentional, timeless bridal beauty.",
       videoSrc: "assets/videos/reel-01.mp4",
-      poster: "assets/images/portfolio/white-wedding/white-05.jpg"
+      poster: "assets/images/posters/reel-01.jpg"
     },
     {
       id: "vid-02",
       title: "Before & After Bridal Magic",
       caption: "A stunning morning-of transformation bringing quiet luxury and confidence to life.",
       videoSrc: "assets/videos/reel-02.mp4",
-      poster: "assets/images/portfolio/white-wedding/white-01.jpg"
+      poster: "assets/images/posters/reel-02.jpg"
     },
     {
       id: "vid-03",
       title: "Sanaa — Skin-Like Bridal Finish",
       caption: "Client brief: 'I want skinlike makeup for my big day.' Delivered: light, hydrating, radiant glow.",
       videoSrc: "assets/videos/reel-05.mp4",
-      poster: "assets/images/portfolio/white-wedding/white-06.jpg"
+      poster: "assets/images/posters/reel-05.jpg"
     },
     {
       id: "vid-04",
