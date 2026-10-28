@@ -2213,7 +2213,7 @@ textarea.form-control {
     overflow: hidden;
   }
   .hero-bg-image {
-    object-position: 44% 30%;
+    object-position: 50% 18%;
   }
   .hero-tag {
     font-size: 0.64rem;
@@ -2261,41 +2261,31 @@ textarea.form-control {
   }
 }
 
-/* Computers: full-width video, bride on the left, text on the right over the soft background */
+/* Computers: portrait video on the right, text on the left over dark */
 @media (min-width: 1025px) {
-  /* match the clip's 16:9 shape so it isn't zoomed in */
-  .hero {
-    min-height: min(100vh, 56.25vw);
+  .hero-bg-wrapper {
+    left: auto;
+    right: 0;
+    width: 50%;
   }
   .hero-bg-image {
-    object-position: 20% 30%;
+    object-position: 50% 22%;
+    /* fade the video's own left edge into the dark — no visible seam */
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 35%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 35%);
   }
   .hero-overlay {
-    background: linear-gradient(
-      to right,
-      rgba(18, 16, 15, 0) 0%,
-      rgba(18, 16, 15, 0) 42%,
-      rgba(18, 16, 15, 0.55) 62%,
-      rgba(18, 16, 15, 0.82) 100%
-    ),
-    linear-gradient(to bottom, rgba(18, 16, 15, 0.35) 0%, rgba(18, 16, 15, 0) 22%);
+    background: linear-gradient(to bottom, rgba(18, 16, 15, 0.35) 0%, rgba(18, 16, 15, 0) 20%);
   }
   .hero-content {
     max-width: var(--container-max);
     text-align: left;
   }
   .hero-content > * {
-    max-width: 430px;
-    margin-left: auto;
-  }
-  /* the label shrinks to its text, so line it up with the column's left edge */
-  .hero-content > .hero-tag {
-    display: block;
-    width: fit-content;
-    margin-left: calc(100% - 430px);
+    max-width: 520px;
   }
   .hero-title {
-    font-size: clamp(2.4rem, 3.4vw, 3.3rem);
+    font-size: clamp(2.6rem, 3.8vw, 3.7rem);
   }
   .hero-ctas,
   .hero-badges {
