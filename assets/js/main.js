@@ -583,7 +583,7 @@ function handleContactSubmit(e) {
   })
   .then(res => {
     if (res.ok) {
-      showFormAlert(statusAlert, "success", `Thank you, ${name}! Your bridal inquiry has been received. Abyna's team will contact you within 24 hours. You can also chat directly on WhatsApp for immediate date checks.`);
+      showFormAlert(statusAlert, "success", `Thank you, ${name}! Your inquiry has been received. Abyna's team will contact you within 24 hours. You can also chat directly on WhatsApp for immediate date checks.`);
       form.reset();
     } else {
       throw new Error("Submission response not ok");
@@ -614,12 +614,12 @@ function showFormAlert(container, type, text) {
 function generateAndOpenWhatsApp(details = {}) {
   const name = details.name || document.getElementById("fullName")?.value.trim() || "";
   const date = details.date || document.getElementById("eventDate")?.value || "";
-  const pkg = details.service || document.getElementById("eventPackage")?.value || "Bridal Inquiry";
+  const pkg = details.service || document.getElementById("eventPackage")?.value || "";
   const notes = details.message || document.getElementById("message")?.value.trim() || "";
 
-  let msg = `Hi Abyna! I would like to inquire about bridal makeup availability with Maquillage by Abyna.`;
+  let msg = `Hi Abena! I'd like to enquire about makeup with Maquillage by Abyna.`;
   if (name) msg += `\n\n• Name: ${name}`;
-  if (date) msg += `\n• Wedding Date: ${date}`;
+  if (date) msg += `\n• Event Date: ${date}`;
   if (pkg) msg += `\n• Package / Service: ${pkg}`;
   if (notes) msg += `\n• Additional Notes: ${notes}`;
   msg += `\n\nLooking forward to speaking with you!`;
@@ -686,7 +686,7 @@ function initFloatingWhatsApp() {
   if (document.querySelector(".floating-whatsapp")) return;
 
   const phone = SITE_CONFIG?.brand?.whatsappNumber || "233244246095";
-  const defaultMsg = encodeURIComponent("Hi Abena, I'd like to enquire about bridal makeup for my wedding.");
+  const defaultMsg = encodeURIComponent("Hi Abena, I'd like to enquire about your makeup services.");
 
   const floatBtn = document.createElement("a");
   floatBtn.className = "floating-whatsapp";
