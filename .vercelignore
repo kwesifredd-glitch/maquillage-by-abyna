@@ -5,3 +5,5 @@ README.md
 package.json
 .claude/
 *.DS_Store
+tools/
+assets/images/brand/pdf_assets/

@@ -134,7 +134,7 @@ function renderGallery(category) {
 
   galleryContainer.innerHTML = items.map((item, index) => `
     <article class="gallery-card" data-index="${index}" tabindex="0" role="button" aria-label="View ${item.title}">
-      <img src="${item.thumbnail}" alt="${item.title} — Maquillage by Abyna" loading="lazy" width="600" height="750">
+      <img src="${item.thumbnail}" alt="${item.title}: ${item.categoryLabel} makeup by Maquillage by Abyna, Accra" loading="lazy" width="600" height="750">
       <div class="gallery-card-overlay">
         <span class="gallery-card-tag">${item.tag || item.categoryLabel}</span>
         <h3 class="gallery-card-title">${item.title}</h3>

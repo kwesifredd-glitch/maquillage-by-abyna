@@ -721,7 +721,17 @@ h1, h2, h3, h4, h5, h6,
   border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
+.hero-heading {
+  margin: 0;
+}
+
+.hero-heading .hero-tag {
+  font-family: var(--font-sans);
+  line-height: 1.7;
+}
+
 .hero-title {
+  display: block;
   color: #FFFFFF;
   font-size: clamp(2.5rem, 6vw, 4.4rem);
   font-weight: 400;
