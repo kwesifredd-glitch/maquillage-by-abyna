@@ -42,6 +42,17 @@
   ],
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "maquillage-by-abyna.vercel.app"
+        }
+      ],
+      "destination": "https://maquillagebyabyna.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -53,6 +64,17 @@
       "permanent": true
     },
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "maquillagebyabena.com"
+        }
+      ],
+      "destination": "https://maquillagebyabyna.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -61,6 +83,17 @@
         }
       ],
       "destination": "https://maquillagebyabyna.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.maquillagebyabena.com"
+        }
+      ],
+      "destination": "https://maquillagebyabyna.com/",
       "permanent": true
     },
     {
