@@ -2516,6 +2516,22 @@ textarea.form-control {
   }
 }
 
+.training-banner {
+  background: #0b0a0a url("../images/rates/bg-black.jpg") center / cover;
+}
+
+.training-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+@media (max-width: 700px) {
+  .training-actions .btn {
+    width: 100%;
+  }
+}
+
 /* --- Training & Courses --- */
 .courses-grid {
   display: grid;

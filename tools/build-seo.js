@@ -81,9 +81,13 @@ for (const [f, name, label, cat] of services) {
   edit(f, [service(f, name, list), crumb(label, f)], s => fill(s, by(cat).slice(0, 6).map(linkCard(cat)), cat + ":"));
 }
 
+edit("training.html", [{ "@type": "Course", name: "2 Weeks Makeup Class", url: abs("training.html"),
+  description: "A two-week, in-person makeup class in Accra taught by Abena Egyirwah Arthur of Maquillage by Abyna.",
+  provider: biz, image: abs("assets/images/portfolio/editorial/edit-04.jpg") }, crumb("Training", "training.html")]);
+
 // Sitemap, with the portfolio photos listed for Google Images
 const today = new Date().toISOString().slice(0, 10);
-const pages = ["", "rates.html", ...services.map(x => x[0]), "portfolio.html", "about.html", "faqs.html", "contact.html"];
+const pages = ["", "rates.html", ...services.map(x => x[0]), "portfolio.html", "training.html", "about.html", "faqs.html", "contact.html"];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
   pages.map(p => `  <url><loc>${abs(p)}</loc><lastmod>${today}</lastmod>` +
     (p === "portfolio.html" ? C.portfolio.map(i => `\n    <image:image><image:loc>${abs(i.image)}</image:loc></image:image>`).join("") : "") + `</url>`).join("\n") + "\n</urlset>\n");
