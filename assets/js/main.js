@@ -448,7 +448,7 @@ const REVEAL_SELECTOR = [
   ".section-header", ".brand-intro-image-wrap", ".brand-intro-text",
   ".gallery-card", ".video-card", ".rate-card", ".alacarte-item",
   ".faq-item", ".pullquote-wrap", ".quote-calc-options", ".quote-calc-summary",
-  ".contact-card", ".payment-card", ".contact-whatsapp-box"
+  ".contact-card", ".payment-card", ".contact-whatsapp-box", ".pkg-photo", ".pkg-body", ".trial-photo"
 ].join(",");
 
 let revealObserver = null;

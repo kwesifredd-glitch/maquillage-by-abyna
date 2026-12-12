@@ -2317,6 +2317,205 @@ textarea.form-control {
   }
 }
 
+/* --- Rates: one colour block per package, photo and details side by side --- */
+.pkg-intro {
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.pkg {
+  --pkg-bg: #2a1a1c;
+  background: var(--pkg-bg) var(--pkg-texture, none) center / cover no-repeat;
+  color: rgba(255, 255, 255, 0.86);
+  padding: clamp(3.5rem, 7vw, 6rem) 0;
+}
+
+.pkg--maroon { --pkg-bg: #30141a; --pkg-texture: url("../images/rates/bg-maroon.jpg"); }
+.pkg--green  { --pkg-bg: #0f352c; --pkg-texture: url("../images/rates/bg-green.jpg"); }
+.pkg--black  { --pkg-bg: #0b0a0a; --pkg-texture: url("../images/rates/bg-black.jpg"); }
+.pkg--navy   { --pkg-bg: #0f2637; --pkg-texture: url("../images/rates/bg-navy.jpg"); }
+.pkg--rust   { --pkg-bg: #943019; --pkg-texture: url("../images/rates/bg-rust.jpg"); }
+
+.pkg-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+/* zigzag: every other package puts its photo on the right */
+.pkg:nth-child(even) .pkg-photo {
+  order: 2;
+}
+
+.pkg-photo {
+  margin: 0;
+}
+
+.pkg-photo img {
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.pkg:nth-child(even) .pkg-photo img {
+  margin-left: auto;
+}
+
+.pkg-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+  color: #FFFFFF;
+  line-height: 1.08;
+  margin-bottom: 0.6rem;
+}
+
+.pkg-sub {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 1.4rem;
+}
+
+.pkg-price {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  color: var(--accent-gold-light);
+  line-height: 1;
+  margin-bottom: 1.6rem;
+}
+
+.pkg-meta {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 0.6rem;
+}
+
+.pkg-features {
+  list-style: none;
+  padding: 1.4rem 0 0;
+  margin: 0 0 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  display: grid;
+  gap: 0.65rem;
+}
+
+/* long lists read down one column, then the next */
+.pkg-features--two {
+  display: block;
+  columns: 2;
+  column-gap: 2rem;
+}
+
+.pkg-features--two li {
+  break-inside: avoid;
+  margin-bottom: 0.65rem;
+}
+
+.pkg-features li {
+  position: relative;
+  padding-left: 1.4rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.pkg-features li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.55rem;
+  height: 1px;
+  background: var(--accent-gold);
+}
+
+.pkg-features strong {
+  color: #FFFFFF;
+}
+
+/* Trial and à la carte sit on the flyer's paper textures */
+.rates-trial {
+  background: #eff9f0 url("../images/rates/bg-mint.jpg") center / cover;
+}
+
+.rates-carte {
+  background: #f1f1e3 url("../images/rates/bg-cream.jpg") center / cover;
+}
+
+.trial-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+  max-width: 1080px;
+  margin: 2.5rem auto 0;
+}
+
+.trial-photo {
+  margin: 0;
+}
+
+.trial-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Tablets: still a landscape band, a little tighter */
+@media (max-width: 1024px) {
+  .pkg-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 2rem;
+  }
+  .pkg-features--two {
+    columns: 1;
+  }
+  .trial-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .trial-photo img {
+    aspect-ratio: 16 / 9;
+    object-position: 50% 30%;
+  }
+}
+
+/* Phones: each package stays its own full-width block, wide photo above the details */
+@media (max-width: 700px) {
+  .pkg {
+    padding: 0 0 2.5rem;
+  }
+  .pkg-inner {
+    display: block;
+    padding: 0;
+  }
+  .pkg:nth-child(even) .pkg-photo {
+    order: 0;
+  }
+  .pkg-photo img,
+  .pkg:nth-child(even) .pkg-photo img {
+    max-width: none;
+    aspect-ratio: 16 / 10;
+    object-position: 50% 22%;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .pkg-body {
+    padding: 1.8rem 1.25rem 0;
+  }
+  .pkg-body .btn {
+    width: 100%;
+  }
+}
+
 /* --- Training & Courses --- */
 .courses-grid {
   display: grid;
