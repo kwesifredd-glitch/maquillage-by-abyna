@@ -37,7 +37,7 @@ const packages = C.rates.map(r => [r.title, ghs(r.priceGHS)]);
 
 const business = { "@type": "BeautySalon", ...biz, name: "Maquillage by Abyna",
   description: "Bridal, traditional, editorial and event makeup artist based in Accra, Ghana. On-location service across Ghana and worldwide.",
-  url: BASE + "/", image: [abs("assets/images/share/maquillage-by-abyna.jpg")], logo: abs("assets/images/brand/logo-black.png"),
+  url: BASE + "/", image: [abs("assets/images/share/maquillage-by-abyna-2.jpg")], logo: abs("assets/images/brand/logo-black.png"),
   telephone: "+233244246095", email: C.brand.email, priceRange: "GHC 700 – GHC 15,000", currenciesAccepted: "GHS",
   paymentAccepted: "Bank transfer, MTN Mobile Money",
   address: { "@type": "PostalAddress", addressLocality: "Accra", addressRegion: "Greater Accra", addressCountry: "GH" },
