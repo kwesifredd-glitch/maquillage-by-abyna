@@ -81,9 +81,10 @@ for (const [f, name, label, cat] of services) {
   edit(f, [service(f, name, list), crumb(label, f)], s => fill(s, by(cat).slice(0, 6).map(linkCard(cat)), cat + ":"));
 }
 
-edit("training.html", [{ "@type": "Course", name: "2 Weeks Makeup Class", url: abs("training.html"),
-  description: "A two-week, in-person makeup class in Accra taught by Abena Egyirwah Arthur of Maquillage by Abyna.",
-  provider: biz, image: abs("assets/images/portfolio/editorial/edit-04.jpg") }, crumb("Training", "training.html")]);
+edit("training.html", [{ "@type": "Course", name: "One-Day Makeup Class", url: abs("training.html"),
+  description: "A one-day, in-person makeup class in Accra taught by Abena Egyirwah Arthur of Maquillage by Abyna.",
+  provider: biz, image: abs("assets/images/training/makeup-class.jpg"),
+  offers: { "@type": "Offer", priceCurrency: "GHS", price: 2000, category: "Paid", url: abs("training.html#join") } }, crumb("Training", "training.html")]);
 
 // Sitemap, with the portfolio photos listed for Google Images
 const today = new Date().toISOString().slice(0, 10);
