@@ -111,6 +111,11 @@
       "source": "/index.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/register",
+      "destination": "https://wa.me/233244246095?text=Hi%20Abena%2C%20I%27d%20like%20to%20register%20for%20the%20One-Day%20Makeup%20Class%20on%20Wednesday%2027%20January%202027.%0A%0AFull%20name%3A%0APhone%20number%3A%0AStudent%20%28yes%2Fno%29%3A%0A%0APlease%20confirm%20my%20seat%20and%20fee.",
+      "permanent": false
     }
   ]
 }
