@@ -2590,9 +2590,115 @@ textarea.form-control {
   }
 }
 
-@media (min-width: 701px) {
-  #makeup-class .pkg-photo img {
-    aspect-ratio: 1 / 1;
+.class-prices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 0.9rem;
+}
+
+.class-price {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1 1 140px;
+  max-width: 240px;
+  margin: 0;
+  padding: 0.9rem 1.1rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 2px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+  line-height: 1.1;
+  color: #fff;
+}
+
+.class-price span {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.class-price--early {
+  background: var(--accent-gold);
+  border-color: var(--accent-gold);
+  color: #171514;
+}
+
+.class-note {
+  margin: 0 0 1.4rem;
+  font-size: 0.92rem;
+}
+
+.class-link {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-gold);
+  text-underline-offset: 0.25em;
+}
+
+.class-link:hover {
+  color: var(--accent-gold-light);
+}
+
+.class-trainer {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding-top: 1.4rem;
+  margin-bottom: 2rem;
+}
+
+.class-trainer .pkg-sub {
+  margin-bottom: 0.5rem;
+}
+
+.class-trainer h3 {
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  font-weight: 400;
+  color: #fff;
+  margin: 0 0 0.5rem;
+}
+
+.class-trainer p:last-child {
+  max-width: 52ch;
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+#the-look .pkg-title {
+  margin-bottom: 1.4rem;
+}
+
+/* phones: keep the whole face and makeup in view */
+@media (max-width: 700px) {
+  #makeup-class .pkg-photo img,
+  #the-look .pkg-photo img {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* phones: the enlarged grain fights the text, so use smooth colour */
+@media (max-width: 700px) {
+  #makeup-class {
+    background: linear-gradient(180deg, #3a1720, #260e14);
+  }
+
+  #the-look {
+    background: linear-gradient(180deg, #12303f, #0a1a28);
+  }
+
+  #makeup-class .pkg-sub,
+  #makeup-class .pkg-features li,
+  #makeup-class .class-note,
+  #makeup-class .class-trainer p,
+  #the-look .pkg-sub,
+  #the-look .pkg-features li {
+    color: rgba(255, 255, 255, 0.92);
   }
 }
 

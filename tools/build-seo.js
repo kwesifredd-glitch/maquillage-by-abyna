@@ -82,9 +82,11 @@ for (const [f, name, label, cat] of services) {
 }
 
 edit("training.html", [{ "@type": "Course", name: "One-Day Makeup Class", url: abs("training.html"),
-  description: "A one-day, in-person makeup class in Accra taught by Abena Egyirwah Arthur of Maquillage by Abyna.",
-  provider: biz, image: abs("assets/images/training/makeup-class.jpg"),
-  offers: { "@type": "Offer", priceCurrency: "GHS", price: 2000, category: "Paid", url: abs("training.html#join") } }, crumb("Training", "training.html")]);
+  description: "A full-day, hands-on makeup class (10am to 4pm) at Wydshot Studio, Accra, taught by Abena Egyirwah Arthur of Maquillage by Abyna.",
+  provider: biz, image: abs("assets/images/training/class-look.jpg"),
+  offers: [["Early bird", 1500], ["Late registration", 2000]].map(([name, price]) => ({ "@type": "Offer", name, priceCurrency: "GHS", price, category: "Paid", url: abs("training.html#join") })),
+  hasCourseInstance: { "@type": "CourseInstance", courseMode: "Onsite", startDate: "2027-01-27T10:00:00+00:00", endDate: "2027-01-27T16:00:00+00:00",
+    location: { "@type": "Place", name: "Wydshot Studio", address: { "@type": "PostalAddress", streetAddress: "97 Olusegun Obasanjo Way", addressLocality: "Accra", addressCountry: "GH" } } } }, crumb("Training", "training.html")]);
 
 // Sitemap, with the portfolio photos listed for Google Images
 const today = new Date().toISOString().slice(0, 10);
