@@ -2388,6 +2388,8 @@ textarea.form-control {
   font-family: var(--font-serif);
   font-size: clamp(2.1rem, 3.6vw, 3.1rem);
   color: #FFFFFF;
+  font-variant-numeric: lining-nums;
+  text-wrap: balance;
   line-height: 1.08;
   margin-bottom: 0.6rem;
 }
@@ -2665,59 +2667,64 @@ textarea.form-control {
   color: var(--accent-gold-light);
 }
 
-.class-trainer {
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-  padding-top: 1.4rem;
-  margin-bottom: 2rem;
+.pkg-title strong {
+  font-weight: 700;
 }
 
-.class-trainer .pkg-sub {
-  margin-bottom: 0.5rem;
+.class-part .pkg-sub {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 1rem;
 }
 
-.class-trainer h3 {
-  font-family: var(--font-serif);
-  font-size: 1.7rem;
-  font-weight: 400;
-  color: #fff;
-  margin: 0 0 0.5rem;
-}
-
-.class-trainer p:last-child {
-  max-width: 52ch;
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.65;
-}
-
-#the-look .pkg-title {
+.class-part .pkg-title {
   margin-bottom: 1.4rem;
 }
 
 /* phones: keep the whole face and makeup in view */
 @media (max-width: 700px) {
   #makeup-class .pkg-photo img,
-  #the-look .pkg-photo img {
+  .pkg.class-part .pkg-photo img {
     aspect-ratio: 4 / 5;
+  }
+}
+
+.class-caption {
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.class-bio {
+  max-width: 52ch;
+  margin: 0 0 1.8rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+@media (max-width: 700px) {
+  .class-caption {
+    padding: 0 1.25rem;
   }
 }
 
 /* phones: the enlarged grain fights the text, so use smooth colour */
 @media (max-width: 700px) {
-  #makeup-class {
+  #makeup-class,
+  #photo-video {
     background: linear-gradient(180deg, #3a1720, #260e14);
   }
 
-  #the-look {
+  .class-part {
     background: linear-gradient(180deg, #12303f, #0a1a28);
   }
 
   #makeup-class .pkg-sub,
   #makeup-class .pkg-features li,
   #makeup-class .class-note,
-  #makeup-class .class-trainer p,
-  #the-look .pkg-sub,
-  #the-look .pkg-features li {
+  .class-part .pkg-sub,
+  .class-part .pkg-features li {
     color: rgba(255, 255, 255, 0.92);
   }
 }

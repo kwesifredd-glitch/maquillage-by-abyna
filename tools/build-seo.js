@@ -81,11 +81,11 @@ for (const [f, name, label, cat] of services) {
   edit(f, [service(f, name, list), crumb(label, f)], s => fill(s, by(cat).slice(0, 6).map(linkCard(cat)), cat + ":"));
 }
 
-edit("training.html", [{ "@type": "Course", name: "Two-Day Makeup Class", url: abs("training.html"),
-  description: "A two-day, hands-on makeup class (10am to 4pm each day) at Wydshot Studio, Accra, taught by Abena Egyirwah Arthur of Maquillage by Abyna.",
+edit("training.html", [{ "@type": "Course", name: "5 Brushes and a Beauty Blender Makeup Class", url: abs("training.html"),
+  description: "A two-day, hands-on makeup class at Wydshot Studio, Accra, taught by Abena Egyirwah Arthur of Maquillage by Abyna, with photography and videography taught by Phloshop. For working people, students, and makeup artists who want to upgrade their skills and learn content creation.",
   provider: biz, image: abs("assets/images/training/class-look.jpg"),
   offers: [["Early bird", 2800], ["Late registration", 3000]].map(([name, price]) => ({ "@type": "Offer", name, priceCurrency: "GHS", price, category: "Paid", url: abs("training.html#join") })),
-  hasCourseInstance: { "@type": "CourseInstance", courseMode: "Onsite", startDate: "2027-01-27T10:00:00+00:00", endDate: "2027-01-28T16:00:00+00:00",
+  hasCourseInstance: { "@type": "CourseInstance", courseMode: "Onsite", startDate: "2027-01-30T11:30:00+00:00", endDate: "2027-01-31T16:00:00+00:00",
     location: { "@type": "Place", name: "Wydshot Studio", address: { "@type": "PostalAddress", streetAddress: "97 Olusegun Obasanjo Way", addressLocality: "Accra", addressCountry: "GH" } } } }, crumb("Training", "training.html")]);
 
 // Sitemap, with the portfolio photos listed for Google Images
